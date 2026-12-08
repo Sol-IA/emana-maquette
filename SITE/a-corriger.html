@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ce que nous avons vu</title>
+<meta name="description" content="Analyse du site Emana by Sophie, menée page par page. Ce qui fonctionne, ce qui coûte des clients, et les détails qui s'additionnent.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFEF8; --cream-warm:#FEFAE0; --surface:#FFFFFF;
+  --tan:#DFB185; --tan-deep:#A06E3A; --tan-soft:#F3E3D2;
+  --ink:#0D2123; --ink-soft:#1C3A3C; --muted:#5F716F;
+  --line:#EADFD0; --alert:#8B4A3A;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --container:1100px; --navH:76px;
+  --shadow:0 4px 28px rgba(13,33,35,.06);
+  --shadowLg:0 24px 64px rgba(13,33,35,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navH) + 16px)}
+body{font-family:var(--font-body);font-size:17px;line-height:1.75;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+a{color:var(--tan-deep);text-decoration:none;transition:color .3s ease}
+a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance}
+p,li{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--tan-deep);outline-offset:3px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}html{scroll-behavior:auto}}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--tan-deep);font-weight:600;margin-bottom:18px}
+.lead{color:var(--muted);font-size:18px;max-width:66ch}
+.skip{position:absolute;top:-100%;left:0;background:var(--ink);color:var(--cream);padding:.7rem 1.2rem;z-index:999}
+.skip:focus{top:0}
+
+nav#nav{position:fixed;inset:0 0 auto 0;height:var(--navH);display:flex;align-items:center;background:rgba(255,254,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100}
+nav#nav .container{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+.brand .mark{width:34px;height:34px;flex:0 0 34px}
+.brand .nm{font-family:var(--font-display);font-size:25px;letter-spacing:.17em;line-height:1}
+.brand .sb{display:block;font-family:var(--font-body);font-size:8.5px;letter-spacing:.3em;color:var(--tan-deep);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border-radius:2px;transition:all .3s ease;border:1px solid transparent;text-align:center}
+.btn--p{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn--p:hover{background:var(--tan-deep);border-color:var(--tan-deep);color:#fff;transform:translateY(-2px);box-shadow:var(--shadowLg)}
+.btn--o{background:transparent;color:var(--ink);border-color:var(--tan)}
+.btn--o:hover{background:var(--tan);color:var(--ink)}
+.btn--l{background:var(--tan);color:var(--ink);border-color:var(--tan)}
+.btn--l:hover{background:var(--cream);transform:translateY(-2px)}
+.navcta{font-size:12px;padding:12px 20px}
+
+.hero{padding:calc(var(--navH) + 76px) 0 64px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-200px;right:-240px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(223,177,133,.16),transparent 68%);pointer-events:none}
+.hero .container{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,6vw,68px);margin-bottom:24px;max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--tan-deep)}
+.hero .lead{font-size:19px}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:9px 16px;border-radius:999px}
+.chip b{color:var(--tan-deep)}
+
+section.s{padding:88px 0}
+section.s--alt{background:var(--cream-warm)}
+section.s--ink{background:var(--ink);color:var(--cream)}
+section.s--ink h2,section.s--ink h3{color:var(--cream)}
+section.s--ink .lead{color:rgba(255,254,248,.74)}
+.shead{max-width:70ch;margin-bottom:50px}
+.shead h2{font-size:clamp(31px,4.4vw,46px);margin-bottom:15px}
+.shead.ctr{margin-left:auto;margin-right:auto;text-align:center}
+.shead.ctr .lead{margin-left:auto;margin-right:auto}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.good{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--tan);border-radius:3px;padding:32px 28px}
+.good h3{font-size:24px;margin-bottom:11px}
+.good p{color:var(--muted);font-size:15.5px}
+
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:0;margin-bottom:26px;overflow:hidden;display:grid;grid-template-columns:86px 1fr}
+.pb__n{background:var(--ink);color:var(--tan);font-family:var(--font-display);font-size:40px;display:flex;align-items:center;justify-content:center}
+.pb__b{padding:34px 36px}
+.pb h3{font-size:28px;margin-bottom:14px}
+.pb p{color:var(--muted);margin-bottom:12px}
+.pb .ev{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.pb .ev b{display:block;font-family:var(--font-body);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan-deep);font-weight:600;margin-bottom:9px}
+.pb .ev ul li{position:relative;padding-left:20px;margin-bottom:7px;color:var(--muted)}
+.pb .ev ul li::before{content:'';position:absolute;left:0;top:11px;width:7px;height:1.5px;background:var(--tan)}
+
+.det{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(223,177,133,.26);border:1px solid rgba(223,177,133,.26)}
+.d{background:var(--ink);padding:34px 28px}
+.d .n{font-family:var(--font-display);font-size:46px;color:var(--tan);line-height:1}
+.d .t{font-size:17px;margin-top:10px;color:var(--cream);font-family:var(--font-display);font-size:21px}
+.d p{font-size:14.5px;color:rgba(255,254,248,.68);margin-top:8px}
+
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.m .k{font-family:var(--font-display);font-size:19px;color:var(--tan-deep);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.m p{color:var(--muted);font-size:15.5px}
+
+.cta{background:var(--ink);color:var(--cream);padding:92px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:740px;height:740px;border-radius:50%;background:radial-gradient(circle,rgba(223,177,133,.1),transparent 66%)}
+.cta .container{position:relative;z-index:1}
+.cta h2{font-size:clamp(31px,4.6vw,48px);color:var(--cream);margin-bottom:16px}
+.cta p{color:rgba(255,254,248,.76);max-width:58ch;margin:0 auto 32px;font-size:18px}
+.cta .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{background:var(--cream-warm);border-top:1px solid var(--line);padding:46px 0;font-size:14.5px;color:var(--muted);text-align:center}
+footer .t{font-family:var(--font-display);font-size:23px;color:var(--ink);margin-bottom:10px}
+footer a{color:var(--tan-deep)}
+
+@media(max-width:980px){
+  .grid3,.det,.method{grid-template-columns:1fr}
+  .navcta{display:none}
+}
+@media(max-width:620px){
+  body{font-size:16px}
+  section.s{padding:62px 0}
+  .hero{padding:calc(var(--navH) + 48px) 0 48px}
+  .pb{grid-template-columns:1fr}
+  .pb__n{padding:16px 0;font-size:32px}
+  .pb__b{padding:26px 24px}
+  .good{padding:26px 24px}
+  nav#nav .container{padding:0 16px}
+  .brand .nm{font-size:21px;letter-spacing:.13em}
+  .brand .mark{width:28px;height:28px;flex:0 0 28px}
+  .cta .acts .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<nav id="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Retour à la maquette">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 6c-4.2 5.4-6.3 10.3-6.3 14.7 0 4.4 2.1 8.2 6.3 11.4 4.2-3.2 6.3-7 6.3-11.4C30.3 16.3 28.2 11.4 24 6Z" fill="#DFB185"/>
+        <path d="M12.4 15.1c-.9 6.6.2 11.6 3.2 15.1 3 3.5 7.1 5.2 12.2 5.2-1.1-5.1-3.3-9.3-6.5-12.4-3.2-3.1-6.2-5.7-8.9-7.9Z" fill="#0D2123" opacity=".82"/>
+        <path d="M35.6 15.1c.9 6.6-.2 11.6-3.2 15.1-3 3.5-7.1 5.2-12.2 5.2 1.1-5.1 3.3-9.3 6.5-12.4 3.2-3.1 6.2-5.7 8.9-7.9Z" fill="#0D2123" opacity=".82"/>
+        <path d="M14 38.5c3 2.3 6.3 3.5 10 3.5s7-1.2 10-3.5" stroke="#DFB185" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span><span class="nm">EMANA</span><span class="sb">BY SOPHIE</span></span>
+    </a>
+    <a class="btn btn--p navcta" href="index.html">Voir la maquette</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Analyse du site actuel &middot; décembre 2026</p>
+    <h1>Ce que nous avons vu sur <em>votre site</em></h1>
+    <p class="lead">Nous avons parcouru votre site en entier, page par page, puis nous sommes allés voir comment vous apparaissez ailleurs sur le web. Voici ce que cela donne, raconté simplement.</p>
+    <div class="chips">
+      <span class="chip"><b>58</b> pages parcourues</span>
+      <span class="chip"><b>568</b> images regardées</span>
+      <span class="chip"><b>4</b> annuaires croisés</span>
+      <span class="chip">Analyse du <b>8 décembre 2026</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <div class="shead">
+      <p class="eyebrow">Commençons par là</p>
+      <h2>Beaucoup de choses sont déjà bien faites</h2>
+      <p class="lead">Ce n'est pas un site à jeter, loin de là. C'est important de le dire avant tout le reste, parce que cela change ce qu'il y a à faire.</p>
+    </div>
+    <div class="grid3">
+      <article class="good">
+        <h3>Vous écrivez bien</h3>
+        <p>Vos fiches de soins sont détaillées, vos articles sont utiles et sonnent juste. Dans votre métier, beaucoup de sites se contentent de trois lignes. Pas le vôtre.</p>
+      </article>
+      <article class="good">
+        <h3>Vous pensez local</h3>
+        <p>Vous avez créé des pages dédiées à Manosque, au Luberon, au golf, au camping. C'est exactement le bon réflexe, et peu de praticiennes le font.</p>
+      </article>
+      <article class="good">
+        <h3>Vos photos sont légères</h3>
+        <p>Elles sont bien compressées et ne ralentissent pas vos pages. Ce point-là, souvent catastrophique ailleurs, est propre chez vous.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s s--alt">
+  <div class="container">
+    <div class="shead">
+      <p class="eyebrow">Ce qui bloque</p>
+      <h2>Trois choses vous font perdre des clientes</h2>
+      <p class="lead">Elles n'ont rien à voir avec la qualité de votre travail ni avec vos textes. Ce sont des réglages invisibles, mais Google les lit avant de décider à qui il vous montre.</p>
+    </div>
+
+    <article class="pb">
+      <div class="pb__n">01</div>
+      <div class="pb__b">
+        <h3>On ne sait pas où vous êtes</h3>
+        <p>Selon l'endroit où l'on vous cherche, vous êtes avenue Jean Giono à Manosque, ou au golf à Pierrevert, ou au camping. Vos horaires changent aussi d'un site à l'autre, et deux comptes Instagram différents sont référencés.</p>
+        <p>Google croise toutes ces informations pour décider si une adresse est fiable, et donc s'il vous propose à quelqu'un qui cherche un massage près de chez lui. Quand les informations se contredisent, il préfère montrer quelqu'un d'autre. Vous avez trois lieux, c'est une force. Aujourd'hui, c'est lu comme une hésitation.</p>
+        <div class="ev"><b>Ce que nous avons relevé</b>
+          <ul>
+            <li>Trois adresses différentes selon les sources consultées</li>
+            <li>Des horaires qui ne concordent pas entre votre site et les annuaires</li>
+            <li>Deux comptes Instagram renseignés selon les pages</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="pb">
+      <div class="pb__n">02</div>
+      <div class="pb__b">
+        <h3>Vos pages obligatoires n'existent pas</h3>
+        <p>Mentions légales, politique de confidentialité, conditions de vente : aucune des trois n'est présente sur votre site. Votre numéro d'entreprise n'apparaît nulle part non plus, alors qu'il est public et parfaitement en règle.</p>
+        <p>C'est une obligation pour toute activité professionnelle, et d'autant plus quand on vend des cartes cadeaux en ligne et qu'un formulaire recueille les coordonnées des visiteurs. C'est aussi, pour Google comme pour vos clientes, un signal de sérieux. Sur les métiers du soin, il compte davantage qu'ailleurs.</p>
+        <div class="ev"><b>Ce que nous avons relevé</b>
+          <ul>
+            <li>Les trois pages légales sont introuvables sur le site</li>
+            <li>Aucun lien légal dans le bas de page</li>
+            <li>Votre numéro d'entreprise n'est mentionné nulle part</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="pb">
+      <div class="pb__n">03</div>
+      <div class="pb__b">
+        <h3>Votre marque et votre adresse web ne disent pas la même chose</h3>
+        <p>Tout, chez vous, dit EMANA. Votre logo, votre enseigne, la façon dont vos clientes vous appellent. Mais votre site vit à une adresse qui ne porte pas ce nom.</p>
+        <p>Et il se trouve que vous avez déjà acheté la bonne adresse. Elle vous appartient, elle est payée, et pour l'instant elle ne fait que renvoyer vers l'ancienne. Toute la notoriété que vous construisez continue de s'accumuler sur un nom qui n'est pas celui de votre marque. Plus on attend, plus le déménagement demande de précautions.</p>
+        <div class="ev"><b>Ce que nous avons relevé</b>
+          <ul>
+            <li>L'adresse à votre nom de marque existe et vous appartient</li>
+            <li>Elle est réservée jusqu'en 2028</li>
+            <li>Elle ne sert aujourd'hui qu'à rediriger vers l'ancienne</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="s s--ink">
+  <div class="container">
+    <div class="shead ctr">
+      <p class="eyebrow">Et puis le reste</p>
+      <h2>Les petits détails, qui s'additionnent</h2>
+      <p class="lead">Pris isolément, aucun n'est grave. Mis bout à bout, ils expliquent pourquoi un site bien écrit reste peu visible.</p>
+    </div>
+    <div class="det">
+      <div class="d">
+        <div class="n">9</div>
+        <p class="t">Titres coupés</p>
+        <p>Neuf de vos pages ont un titre trop long : Google le tronque au milieu d'une phrase, dans la liste des résultats.</p>
+      </div>
+      <div class="d">
+        <div class="n">99</div>
+        <p class="t">Images muettes</p>
+        <p>Quatre-vingt-dix-neuf images n'ont aucune description. Google ne voit pas les photos, il lit leur description. Sans elle, elles n'existent pas pour lui.</p>
+      </div>
+      <div class="d">
+        <div class="n">5</div>
+        <p class="t">Pages pour un seul soin</p>
+        <p>Votre madérothérapie existe en cinq pages différentes. Elles se font concurrence entre elles, et Google ne sait pas laquelle mettre en avant.</p>
+      </div>
+      <div class="d">
+        <div class="n">19</div>
+        <p class="t">Pages presque vides</p>
+        <p>Dix-neuf pages contiennent trop peu de texte pour intéresser qui que ce soit. Deux d'entre elles sont même identiques à quelques mots près.</p>
+      </div>
+      <div class="d">
+        <div class="n">2 Mo</div>
+        <p class="t">Le poids de votre accueil</p>
+        <p>C'est lourd. Sur un téléphone en 4G dans le Luberon, l'attente se sent, et une partie des visiteurs repart avant d'avoir vu la page.</p>
+      </div>
+      <div class="d">
+        <div class="n">27</div>
+        <p class="t">Avis annoncés, invisibles</p>
+        <p>Votre site annonce 4,9 sur 27 avis, mais aucun n'est affiché. Du coup l'étoile ne s'affiche pas dans Google, et c'est dommage : c'est un très bon score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <div class="shead ctr">
+      <p class="eyebrow">Notre façon de travailler</p>
+      <h2>On mesure, on prouve, on montre</h2>
+    </div>
+    <div class="method">
+      <div class="m">
+        <p class="k">On ne devine pas</p>
+        <p>Chacun des chiffres de cette page a été relevé sur votre site, page par page, et recoupé avec la façon dont vous apparaissez ailleurs. Rien n'est une impression, tout est vérifiable.</p>
+      </div>
+      <div class="m">
+        <p class="k">On commence par le plus utile</p>
+        <p>Vos coordonnées et vos pages légales se corrigent vite, et sans toucher à votre site actuel. C'est par là qu'il faut commencer, parce que c'est ce qui vous coûte le plus aujourd'hui.</p>
+      </div>
+      <div class="m">
+        <p class="k">On montre avant de parler</p>
+        <p>Plutôt que de vous décrire ce que nous ferions, nous l'avons fabriqué. La page d'accueil que vous pouvez ouvrir à côté est une vraie page, à votre marque, avec vos soins et vos tarifs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>La maquette est juste à côté</h2>
+    <p>Nous avons dessiné votre page d'accueil telle qu'elle pourrait être, à votre nom de marque. Vos couleurs, vos soins, vos tarifs, vos trois lieux.</p>
+    <div class="acts">
+      <a class="btn btn--l" href="index.html">Voir la maquette</a>
+      <a class="btn btn--o" style="color:var(--cream);border-color:var(--tan)" href="tel:0650682068">06 50 68 20 68</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="t">SOL&middot;IA</p>
+    <p>L'intelligence au service de votre métier<br>
+    Thomas &middot; <a href="tel:0650682068">06 50 68 20 68</a> &middot; <a href="mailto:thomas@sol-ia.tech">thomas@sol-ia.tech</a> &middot; <a href="https://sol-ia.tech">sol-ia.tech</a></p>
+  </div>
+</footer>
+</body>
+</html>
